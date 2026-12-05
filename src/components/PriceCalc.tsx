@@ -85,7 +85,7 @@ export function PriceCalc({formRef, lang, onQuote}: {formRef: React.RefObject<HT
   const tooMany = pax > MAX_PAX_V;
   const useV = pax > 3 || forceV;
   const rate = useV ? RATES.v : RATES.e;
-  const price = km != null ? Math.max(MIN_FARE, Math.ceil(km * rate)) : null;
+  const price = km != null ? Math.max(MIN_FARE, Math.ceil((km * rate) / 5) * 5) : null;
   const quote: Quote = state === "ok" && km != null && pax >= 1 && !tooMany && price != null ? {km, vehicle: useV ? "V-Class" : "E-Class", rate, price} : null;
 
   useEffect(() => { onQuote(quote); }, [quote?.km, quote?.vehicle, quote?.price]);
@@ -100,11 +100,11 @@ export function PriceCalc({formRef, lang, onQuote}: {formRef: React.RefObject<HT
         : quote ? <>
             <div className="priceRow">
               <strong>€ {quote.price}</strong>
-              <span>{quote.km.toLocaleString(lang === "it" ? "it-IT" : "en-GB", {maximumFractionDigits: 0})} {t.km} · {quote.vehicle} · {String(quote.rate).replace(".", lang === "it" ? "," : ".")} {t.per}</span>
+              <span>{quote.km.toLocaleString(lang === "it" ? "it-IT" : "en-GB", {maximumFractionDigits: 0})} {t.km} · Mercedes {quote.vehicle}</span>
             </div>
             <div className="priceCars" role="group" aria-label={t.choose}>
-              <button type="button" className={!useV ? "on" : ""} disabled={pax > 3} onClick={() => setForceV(false)}>E-Class · 1–3 pax · {RATES.e} €/km</button>
-              <button type="button" className={useV ? "on" : ""} onClick={() => setForceV(true)}>V-Class · 1–7 pax · {String(RATES.v).replace(".", ",")} €/km</button>
+              <button type="button" className={!useV ? "on" : ""} disabled={pax > 3} onClick={() => setForceV(false)}>E-Class · 1–3 pax</button>
+              <button type="button" className={useV ? "on" : ""} onClick={() => setForceV(true)}>V-Class · 1–7 pax</button>
             </div>
             <p className="priceNote">{t.fixed}</p>
           </>

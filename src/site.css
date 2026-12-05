@@ -111,3 +111,4 @@ body,
 .priceRow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}.priceRow strong{font-family:Georgia,'Times New Roman',serif;font-size:40px;font-weight:400;color:var(--nt-ivory);line-height:1}.priceRow span{color:var(--m);font-size:13px;letter-spacing:.04em}
 .priceCars{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.priceCars button{min-height:44px;padding:0 14px;border:1px solid #3a444a;background:transparent;color:var(--m);font:11px Arial,Helvetica,sans-serif;letter-spacing:.08em;cursor:pointer}.priceCars button.on{border-color:var(--nt-champagne);color:var(--nt-ivory)}.priceCars button:disabled{opacity:.35;cursor:not-allowed}
 .priceMsg{margin:0;color:var(--m);font-size:14px;line-height:1.5}.priceNote{margin:12px 0 0;color:#7f898f;font-size:12px}
+.fields input::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.9;cursor:pointer}
